@@ -135,6 +135,8 @@ var LINKS = {
   buy: 'https://script.google.com/macros/s/AKfycby3YCQedlcB7qrXqV80jxtUBaW4uemGs2jmtfYC7mousBG9OYq4EetcL3wjyoA1NwpI2g/exec',
   contractor: ''   // the recruitment app link goes here; empty = WhatsApp message instead
 };
+// The page that shows ALL photos of an item (the same one the ads link to), up to the folder: it must end with gallery.html
+var GALLERY = '';
 // ----------------------------------------------
 var ITEMS = [], CUR = null;
 function wa(t){ return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t); }
@@ -198,6 +200,7 @@ function openM(i){
   document.getElementById('det').innerHTML = '<h2>' + esc(x.title) + '</h2><div style="color:var(--mut);font-size:.85rem">' + [esc(x.category), esc(x.province), usage(x)].filter(String).join(' \u00b7 ') + '</div>' +
     (sold ? '<p class="price" style="color:#e57373">SOLD</p><p>This one has been sold. WhatsApp us for similar stock.</p>' : '<p class="price">' + money(x) + '</p>') +
     '<ul>' + hl + '</ul><p style="color:var(--mut);font-size:.8rem">Viewing strictly by appointment. Inspect before you buy.</p>' +
+    (GALLERY && !sold ? '<p><a class="btn ghost" target="_blank" rel="noopener" href="' + GALLERY + '?id=' + encodeURIComponent(x.id) + '">SEE ALL PHOTOS</a></p>' : '') +
     '<a class="btn wa" target="_blank" rel="noopener" href="' + wa(sold ? 'Hi IVA, I saw the ' + x.title + ' was sold. What similar stock do you have?' : msg) + '">' + (sold ? 'ASK FOR SIMILAR STOCK' : 'WHATSAPP IVA ABOUT THIS ONE') + '</a>';
   document.getElementById('modal').style.display = 'block'; document.body.style.overflow = 'hidden';
 }
