@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>IVA | Used trucks, trailers and machinery for sale</title>
 <meta name="description" content="IVA sells used heavy vehicles and machinery in South Africa. Real photos, honest condition notes, final prices. We sell it fast. Efficient. Unstoppable.">
+<link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -14,11 +15,14 @@ body{margin:0;background:var(--bg);color:#fff;font-family:Inter,Arial,sans-serif
 a{color:var(--gold)}
 h1,h2,h3,.orb{font-family:Orbitron,Arial,sans-serif;letter-spacing:1px}
 nav{position:sticky;top:0;z-index:20;background:#0b0b0dee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:10px 16px}
-nav .logo{font-family:Orbitron;font-weight:800;font-size:1.3rem;color:var(--gold);text-decoration:none;letter-spacing:4px}
+nav .logo{display:flex;align-items:center;gap:10px;font-family:Orbitron;font-weight:800;font-size:1.2rem;color:var(--gold);text-decoration:none;letter-spacing:4px}
+nav .logo img{height:42px;width:42px;border-radius:8px;display:block}
+.banner{width:100%;display:block;max-height:420px;object-fit:cover;object-position:center}
+footer img{height:72px;width:72px;border-radius:12px;display:block;margin:0 auto 8px}
 nav .links a{color:#fff;text-decoration:none;margin-left:16px;font-size:.85rem}
 nav .links a:hover{color:var(--gold)}
 @media(max-width:640px){nav .links a.opt{display:none}}
-.hero{padding:56px 16px 40px;text-align:center;background:radial-gradient(ellipse at top,#2a2208 0,#0b0b0d 65%)}
+.hero{padding:30px 16px 30px;text-align:center;background:radial-gradient(ellipse at top,#2a2208 0,#0b0b0d 65%)}
 .hero h1{font-size:clamp(1.6rem,6vw,2.8rem);margin:0 0 10px;color:var(--gold)}
 .hero p{max-width:620px;margin:0 auto 20px;color:#cfd3da}
 .btn{display:inline-block;background:var(--gold);color:#1a1400;border:none;border-radius:10px;padding:12px 22px;font-weight:700;text-decoration:none;cursor:pointer;font-size:.95rem}
@@ -65,11 +69,13 @@ footer{border-top:1px solid var(--line);padding:24px 16px;text-align:center;colo
 </head>
 <body>
 <nav>
-  <a class="logo" href="#top">IVA</a>
+  <a class="logo" href="#top"><img src="logo.jpg" alt="IVA rhino logo">IVA</a>
   <div class="links"><a href="#stock">Stock</a><a class="opt" href="#sell">Sell</a><a class="opt" href="#looking">Looking for</a><a class="opt" href="#contractor">Contractors</a><a href="#about">About</a></div>
 </nav>
 
-<div class="hero" id="top">
+<div id="top"></div>
+<img class="banner" src="banner.jpg" alt="IVA Marketing. Trucks. Trailers. Plant. Equipment. Results.">
+<div class="hero">
   <h1>USED TRUCKS, TRAILERS AND MACHINERY</h1>
   <p>Real photos. Honest condition notes. Final prices. IVA sells it fast, efficient, unstoppable.</p>
   <a class="btn" href="#stock">SEE THE STOCK</a>
@@ -112,6 +118,7 @@ footer{border-top:1px solid var(--line);padding:24px 16px;text-align:center;colo
 </section>
 
 <footer>
+  <img src="logo.jpg" alt="IVA">
   <div class="orb" style="color:var(--gold);letter-spacing:3px;margin-bottom:6px">IVA</div>
   We sell it fast. Efficient. Unstoppable.<br>
   Prices are in rand. Photos are of the actual unit. Details are supplied by the seller; inspect before you buy.
