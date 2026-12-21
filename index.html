@@ -65,6 +65,8 @@ footer{border-top:1px solid var(--line);padding:24px 16px;text-align:center;colo
 #modal li.warn{color:#ffb74d}
 #modal li.note{color:var(--mut);font-size:.82rem}
 .price{font-family:Orbitron;font-size:1.5rem;color:var(--gold)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--gold);color:#1a1400;font-weight:700;padding:10px 18px;border-radius:10px;z-index:99;display:none;font-size:.9rem}
 </style>
 </head>
 <body>
@@ -134,6 +136,7 @@ footer{border-top:1px solid var(--line);padding:24px 16px;text-align:center;colo
   Prices are in rand. Photos are of the actual unit. Details are supplied by the seller; inspect before you buy.
 </footer>
 
+<div id="toast"></div>
 <div id="modal" onclick="if(event.target===this)closeM()">
   <div class="in">
     <button class="x" onclick="closeM()" aria-label="Close">×</button>
@@ -147,6 +150,7 @@ footer{border-top:1px solid var(--line);padding:24px 16px;text-align:center;colo
 // ---- settings (the only things to change) ----
 var FEED = 'https://script.google.com/macros/s/AKfycbyK2EhkwwKQJhl_1A4ZxZwc-XYXHVk0P7NNPiJ8RFcUK7sWnxgGKCnLlglU7Yg5MKdz/exec?action=getWebsiteFeed';
 var WA = '27740478134';  // Johan's WhatsApp only
+var SITE = 'https://ivasa.co.za/';  // the address that shared links use
 var LINKS = {
   sell: 'https://script.google.com/macros/s/AKfycbzS0ZSa_KkItSObAqw9wp9Lx6SUEf5U3d3t54MpFelunPCvtZ47NJX2Joo8eaVszwfs/exec',
   buy: 'https://script.google.com/macros/s/AKfycby3YCQedlcB7qrXqV80jxtUBaW4uemGs2jmtfYC7mousBG9OYq4EetcL3wjyoA1NwpI2g/exec',
@@ -170,13 +174,13 @@ function load(){
   function fail(){
     if (done) return; done = true; clearTimeout(t);
     var c = cache();
-    if (c && c.items) { ITEMS = c.items; fill(); render(); document.getElementById('msg').textContent = 'The list could not refresh. Showing the last list we have.'; document.getElementById('msg').style.display = 'block'; }
+    if (c && c.items) { ITEMS = c.items; fill(); render(); route(); document.getElementById('msg').textContent = 'The list could not refresh. Showing the last list we have.'; document.getElementById('msg').style.display = 'block'; }
     else { document.getElementById('msg').textContent = 'The stock list is not available right now. Please try again shortly or WhatsApp us.'; }
   }
   window[cb] = function(d){
     if (done) return; done = true; clearTimeout(t);
     if (!d || !d.ok) { done = false; fail(); return; }
-    cache(d); ITEMS = d.items || []; fill(); render();
+    cache(d); ITEMS = d.items || []; fill(); render(); route();
   };
   var s = document.createElement('script'); s.src = FEED + '&callback=' + cb; s.onerror = fail; document.head.appendChild(s);
 }
@@ -207,7 +211,14 @@ function render(){
   if (list.length) m.style.display = 'none';
   else { m.style.display = 'block'; m.textContent = ITEMS.length ? 'Nothing matches that search.' : 'New stock is added all the time. WhatsApp us to ask what is coming.'; }
 }
+function idxOf(id){ for (var k = 0; k < ITEMS.length; k++) if (ITEMS[k].id === id) return k; return -1; }
 function openM(i){
+  var x = ITEMS[i]; if (!x) return;
+  showItem(i);
+  var h = '#item=' + encodeURIComponent(x.id);
+  if (location.hash !== h) { try { history.pushState({m: 1}, '', h); } catch (e) {} }
+}
+function showItem(i){
   var x = ITEMS[i]; if (!x) return; CUR = x;
   var sold = x.status === 'sold';
   document.getElementById('thumbs').innerHTML = x.photos.map(function(p, k){ return '<img src="' + img(p, 200) + '" onclick="showPh(' + k + ')" class="' + (k ? '' : 'on') + '">'; }).join('');
@@ -218,7 +229,8 @@ function openM(i){
     (sold ? '<p class="price" style="color:#e57373">SOLD</p><p>This one has been sold. WhatsApp us for similar stock.</p>' : '<p class="price">' + money(x) + '</p>') +
     '<ul>' + hl + '</ul><p style="color:var(--mut);font-size:.8rem">Viewing strictly by appointment. Inspect before you buy.</p>' +
     (GALLERY && !sold ? '<p><a class="btn ghost" target="_blank" rel="noopener" href="' + GALLERY + '?id=' + encodeURIComponent(x.id) + '">SEE ALL PHOTOS</a></p>' : '') +
-    '<a class="btn wa" target="_blank" rel="noopener" href="' + wa(sold ? 'Hi IVA, I saw the ' + x.title + ' was sold. What similar stock do you have?' : msg) + '">' + (sold ? 'ASK FOR SIMILAR STOCK' : 'WHATSAPP IVA ABOUT THIS ONE') + '</a>';
+    '<div class="acts"><a class="btn wa" target="_blank" rel="noopener" href="' + wa(sold ? 'Hi IVA, I saw the ' + x.title + ' was sold. What similar stock do you have?' : msg) + '">' + (sold ? 'ASK FOR SIMILAR STOCK' : 'WHATSAPP IVA ABOUT THIS ONE') + '</a>' +
+    (sold ? '' : '<button class="btn ghost" onclick="shareItem()">SHARE THIS ONE</button>') + '</div>';
   document.getElementById('modal').style.display = 'block'; document.body.style.overflow = 'hidden';
 }
 function showPh(k){
@@ -226,7 +238,39 @@ function showPh(k){
   var m = document.getElementById('mainph'); m.style.display = 'block'; m.src = img(CUR.photos[k], 1200);
   Array.prototype.forEach.call(document.querySelectorAll('#thumbs img'), function(t, j){ t.className = j === k ? 'on' : ''; });
 }
-function closeM(){ document.getElementById('modal').style.display = 'none'; document.body.style.overflow = ''; }
+function hideM(){ document.getElementById('modal').style.display = 'none'; document.body.style.overflow = ''; }
+function closeM(){
+  if (history.state && history.state.m) { history.back(); return; }
+  hideM();
+  if (/^#item=/.test(location.hash)) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+}
+function route(){
+  var m = location.hash.match(/^#item=(.+)$/);
+  if (!m) { hideM(); return; }
+  var id; try { id = decodeURIComponent(m[1]); } catch (e) { id = m[1]; }
+  var i = idxOf(id);
+  if (i > -1) { showItem(i); return; }
+  if (!ITEMS.length) return;
+  hideM();
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  var st = document.getElementById('stock'); if (st && st.scrollIntoView) st.scrollIntoView();
+}
+function toast(t){ var e = document.getElementById('toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(function(){ e.style.display = 'none'; }, 2200); }
+function shareItem(){
+  var x = CUR; if (!x) return;
+  var url = SITE + '#item=' + encodeURIComponent(x.id);
+  var txt = x.title + (x.price ? ' - R ' + rand(x.price) + ' ' + x.vat : '');
+  if (navigator.share) { navigator.share({ title: x.title, text: txt, url: url }).catch(function(){}); return; }
+  var all = txt + '\n' + url;
+  function fallback(){
+    var a = document.createElement('textarea'); a.value = all; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(a);
+    if (ok) toast('Link copied'); else window.prompt('Copy this link:', all);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(all).then(function(){ toast('Link copied'); }, fallback); else fallback();
+}
+window.addEventListener('popstate', route);
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeM(); });
 document.getElementById('sellLink').href = LINKS.sell;
 document.getElementById('buyLink').href = LINKS.buy;
