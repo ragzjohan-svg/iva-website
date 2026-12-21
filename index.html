@@ -149,7 +149,7 @@ footer{border-top:1px solid var(--line);padding:24px 16px;text-align:center;colo
   We sell it fast. Efficient. Unstoppable.<br>
   <div style="margin:8px 0">IVA powered by Brisksure (Pty) Ltd &middot; Reg. no. K2022463122</div>
   Prices are in rand. Photos are of the actual unit. Details are supplied by the seller; inspect before you buy.
-  <div style="margin-top:10px"><a href="privacy.html" style="color:var(--mut)">Privacy notice</a></div>
+  <div style="margin-top:10px"><a href="stock/" style="color:var(--mut)">Browse all stock as a simple list</a> &middot; <a href="privacy.html" style="color:var(--mut)">Privacy notice</a></div>
 </footer>
 
 <div id="toast"></div>
@@ -276,7 +276,7 @@ function route(){
 function toast(t){ var e = document.getElementById('toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(function(){ e.style.display = 'none'; }, 2200); }
 function shareItem(){
   var x = CUR; if (!x) return;
-  var url = SITE + '#item=' + encodeURIComponent(x.id);
+  var url = x.page ? SITE + x.page : SITE + '#item=' + encodeURIComponent(x.id);   // the unit's own page (real preview) once it is built
   var txt = x.title + (x.price ? ' - R ' + rand(x.price) + ' ' + x.vat : '');
   if (navigator.share) { navigator.share({ title: x.title, text: txt, url: url }).catch(function(){}); return; }
   var all = txt + '\n' + url;
