@@ -51,6 +51,13 @@ nav .logo img{height:42px;width:42px;border-radius:8px;display:block}
 .rv .q:before{content:"\201C";font-family:Orbitron,Arial,sans-serif;font-size:2.6rem;line-height:.8;color:var(--gold);display:block;margin-bottom:6px}
 .revlink{margin:8px 0 0;font-size:.9rem}
 @media(min-width:900px){.rv{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible}.rv .q{flex:none}}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;counter-reset:st}
+.steps .st{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 16px 14px;position:relative}
+.steps .st:before{counter-increment:st;content:counter(st);display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#1a1400;font-family:Orbitron,Arial,sans-serif;font-weight:800;margin-bottom:10px}
+.steps h3{margin:0 0 6px;font-family:Inter,Arial,sans-serif;font-size:.98rem;letter-spacing:0;color:#fff}
+.steps p{margin:0;font-size:.88rem;color:#cfd3da}
+.stnote{margin:14px 0 0;color:var(--mut);font-size:.82rem}
+.where{margin:-6px auto 18px;color:var(--gold);font-size:.82rem;letter-spacing:2px;text-transform:uppercase}
 footer img{height:72px;width:72px;border-radius:12px;display:block;margin:0 auto 8px}
 nav .links a{color:#fff;text-decoration:none;margin-left:16px;font-size:.85rem}
 nav .links a:hover{color:var(--gold)}
@@ -113,6 +120,7 @@ footer{border-top:1px solid var(--line);padding:24px 16px;text-align:center;colo
 <div class="hero">
   <h1>USED TRUCKS, TRAILERS AND MACHINERY</h1>
   <p>Real photos. Honest condition notes. Final prices. IVA sells used trucks, trailers, tipper trucks, tractors and construction machinery across South Africa: fast, efficient, unstoppable.</p>
+  <p class="where">Operating online across South Africa</p>
   <a class="btn" href="#stock">SEE THE STOCK</a>
 </div>
 
@@ -146,6 +154,17 @@ footer{border-top:1px solid var(--line);padding:24px 16px;text-align:center;colo
 <section id="recent" style="display:none">
   <h2>RECENTLY SOLD</h2>
   <div id="soldgrid" class="grid"></div>
+</section>
+
+<section id="how">
+  <h2>HOW BUYING FROM IVA WORKS</h2>
+  <div class="steps">
+    <div class="st"><h3>Message us</h3><p>WhatsApp us the unit you like. We arrange a viewing with the seller.</p></div>
+    <div class="st"><h3>Go and see it</h3><p>Viewings are by appointment, because most units stand on private property. Stand next to it, test it, test drive it and bring a mechanic.</p></div>
+    <div class="st"><h3>Check the papers</h3><p>You check the ownership papers and the details of the unit yourself before you decide.</p></div>
+    <div class="st"><h3>Pay the seller directly</h3><p>You pay the seller, not IVA. No deposit is taken before you have viewed the unit.</p></div>
+  </div>
+  <p class="stnote">This is the second-hand market. The only way to know if a unit is right for you is to go and stand next to it.</p>
 </section>
 
 <section id="sell">
