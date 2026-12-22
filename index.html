@@ -86,7 +86,7 @@ footer{border-top:1px solid var(--line);padding:24px 16px;text-align:center;colo
 <body>
 <nav>
   <a class="logo" href="#top"><img src="logo.jpg" alt="IVA rhino logo">IVA</a>
-  <div class="links"><a href="#stock">Stock</a><a class="opt" href="#sell">Sell</a><a class="opt" href="#looking">Looking for</a><a class="opt" href="#contractor">Contractors</a><a href="#about">About</a></div>
+  <div class="links"><a href="#stock">Stock</a><a class="opt" href="#sell">Sell</a><a class="opt" href="#looking">Looking for</a><a href="#about">About</a></div>
 </nav>
 
 <div id="top"></div>
@@ -107,7 +107,12 @@ footer{border-top:1px solid var(--line);padding:24px 16px;text-align:center;colo
   </div>
   <div id="grid" class="grid"></div>
   <div id="msg" class="note">Loading the stock…</div>
-  <noscript><p class="note">This list needs JavaScript. WhatsApp IVA on 074 047 8134 to ask about used trucks, trailers and machinery for sale in South Africa.</p></noscript>
+  <noscript><p class="note">This list needs JavaScript. <a href="stock/">Browse all stock as a simple list</a> or WhatsApp IVA on 074 047 8134 to ask about used trucks, trailers and machinery for sale in South Africa.</p></noscript>
+</section>
+
+<section id="recent" style="display:none">
+  <h2>RECENTLY SOLD</h2>
+  <div id="soldgrid" class="grid"></div>
 </section>
 
 <section id="sell">
@@ -118,20 +123,6 @@ footer{border-top:1px solid var(--line);padding:24px 16px;text-align:center;colo
 <section id="looking">
   <h2>LOOKING FOR SOMETHING SPECIFIC?</h2>
   <div class="box"><p>Tell us what you need. When matching stock comes in, we contact you.</p><a class="btn ghost" id="buyLink" href="#" target="_blank" rel="noopener">TELL IVA WHAT YOU WANT</a></div>
-</section>
-
-<section id="contractor">
-  <h2>EARN COMMISSION SELLING TRUCKS, TRAILERS AND MACHINERY</h2>
-  <div class="box">
-    <h3 style="font-size:1.05rem;color:#fff">Become an IVA independent contractor</h3>
-    <ul style="list-style:none;padding:0;margin:0 0 14px">
-      <li>&#9989; R2,000 to R5,000 commission per successful sale</li>
-      <li>&#9989; Work from your phone, in your own time</li>
-      <li>&#9989; No industry experience needed</li>
-    </ul>
-    <a class="btn" id="conLink" href="#" target="_blank" rel="noopener">TAKE THE 5-MINUTE QUIZ</a>
-    <p style="margin:12px 0 0;color:var(--mut);font-size:.8rem">Limited spots. Selected applicants only.</p>
-  </div>
 </section>
 
 <section id="about">
@@ -149,7 +140,7 @@ footer{border-top:1px solid var(--line);padding:24px 16px;text-align:center;colo
   We sell it fast. Efficient. Unstoppable.<br>
   <div style="margin:8px 0">IVA powered by Brisksure (Pty) Ltd &middot; Reg. no. K2022463122</div>
   Prices are in rand. Photos are of the actual unit. Details are supplied by the seller; inspect before you buy.
-  <div style="margin-top:10px"><a href="stock/" style="color:var(--mut)">Browse all stock as a simple list</a> &middot; <a href="privacy.html" style="color:var(--mut)">Privacy notice</a></div>
+  <div style="margin-top:10px"><a href="stock/" style="color:var(--mut)">Browse all stock as a simple list</a> &middot; <a id="conLink" href="#" target="_blank" rel="noopener" style="color:var(--mut)">Work with IVA</a> &middot; <a href="privacy.html" style="color:var(--mut)">Privacy notice</a></div>
 </footer>
 
 <div id="toast"></div>
@@ -192,13 +183,13 @@ function load(){
   function fail(){
     if (done) return; done = true; clearTimeout(t);
     var c = cache();
-    if (c && c.items) { ITEMS = c.items; fill(); render(); route(); document.getElementById('msg').textContent = 'The list could not refresh. Showing the last list we have.'; document.getElementById('msg').style.display = 'block'; }
+    if (c && c.items) { ITEMS = c.items; fill(); render(); renderSold(); route(); document.getElementById('msg').textContent = 'The list could not refresh. Showing the last list we have.'; document.getElementById('msg').style.display = 'block'; }
     else { document.getElementById('msg').textContent = 'The stock list is not available right now. Please try again shortly or WhatsApp us.'; }
   }
   window[cb] = function(d){
     if (done) return; done = true; clearTimeout(t);
     if (!d || !d.ok) { done = false; fail(); return; }
-    cache(d); ITEMS = d.items || []; fill(); render(); route();
+    cache(d); ITEMS = d.items || []; fill(); render(); renderSold(); route();
   };
   var s = document.createElement('script'); s.src = FEED + '&callback=' + cb; s.onerror = fail; document.head.appendChild(s);
 }
@@ -219,15 +210,24 @@ function render(){
   if (so === 'lo') list.sort(function(a,b){ return (a.status === 'sold') - (b.status === 'sold') || (a.price||0) - (b.price||0); });
   if (so === 'hi') list.sort(function(a,b){ return (a.status === 'sold') - (b.status === 'sold') || (b.price||0) - (a.price||0); });
   var g = document.getElementById('grid'), m = document.getElementById('msg');
-  g.innerHTML = list.map(function(x){
+  g.innerHTML = list.map(cardHtml).join('');
+  if (list.length) m.style.display = 'none';
+  else { m.style.display = 'block'; m.textContent = ITEMS.length ? 'Nothing matches that search.' : 'New stock is added all the time. WhatsApp us to ask what is coming.'; }
+}
+function cardHtml(x){
     var i = ITEMS.indexOf(x), sold = x.status === 'sold';
     return '<div class="card' + (sold ? ' sold' : '') + '" onclick="openM(' + i + ')"><span class="tag' + (sold ? ' sold' : '') + '">' + (sold ? 'SOLD' : 'FOR SALE') + '</span>' +
       '<div class="ph">' + (x.photos[0] ? '<img loading="lazy" alt="' + esc(x.title) + '" src="' + img(x.photos[0], 600) + '">' : '') + '</div>' +
       '<div class="b"><h3>' + esc(x.title) + '</h3><div class="m">' + [esc(x.category), esc(x.province), usage(x)].filter(String).join(' \u00b7 ') + '</div>' +
       (sold ? '' : '<div class="p">' + money(x) + '</div>') + '</div></div>';
-  }).join('');
-  if (list.length) m.style.display = 'none';
-  else { m.style.display = 'block'; m.textContent = ITEMS.length ? 'Nothing matches that search.' : 'New stock is added all the time. WhatsApp us to ask what is coming.'; }
+}
+// "Recently sold": up to 6 sold units, newest first. Hidden until something is sold. No price, no contact on the strip.
+function renderSold(){
+  var s = ITEMS.filter(function(x){ return x.status === 'sold'; });
+  s.sort(function(a, b){ return String(b.published || '').localeCompare(String(a.published || '')); });
+  s = s.slice(0, 6);
+  document.getElementById('soldgrid').innerHTML = s.map(cardHtml).join('');
+  document.getElementById('recent').style.display = s.length ? 'block' : 'none';
 }
 function idxOf(id){ for (var k = 0; k < ITEMS.length; k++) if (ITEMS[k].id === id) return k; return -1; }
 function openM(i){
