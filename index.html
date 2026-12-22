@@ -36,15 +36,20 @@ nav .logo img{height:42px;width:42px;border-radius:8px;display:block}
 .soc a{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:#fff;text-decoration:none;font-size:.82rem}
 .soc a:hover{border-color:var(--gold);color:var(--gold)}
 .soc svg{width:16px;height:16px;fill:currentColor}
-.rev{padding-bottom:6px}
-.rv{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;-webkit-overflow-scrolling:touch}
-.rv .q{flex:0 0 min(86%,330px);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column}
-.rv .q p{margin:0 0 10px;font-size:.9rem;color:#e6e8ec}
-.rv .q p.tr{color:var(--mut);font-size:.8rem;font-style:italic}
-.rv .q .who{margin-top:auto;font-size:.8rem;color:var(--mut)}
-.rv .q .who b{color:var(--gold);font-weight:600;display:block;font-size:.88rem}
-.rv .q:before{content:"\201C";font-family:Orbitron,Arial;font-size:2rem;line-height:1;color:var(--gold);display:block;margin-bottom:4px}
-.revlink{margin:6px 0 0;font-size:.85rem}
+.revband{position:relative;overflow:hidden;border-top:1px solid #d4af3744;border-bottom:1px solid #d4af3744;background:radial-gradient(ellipse 60% 120% at 12% 0%,#d4af3730 0,transparent 60%),radial-gradient(ellipse 55% 120% at 92% 100%,#d4af3724 0,transparent 60%),linear-gradient(180deg,#14110a 0,#0f0e12 55%,#16120a 100%)}
+.revband:before{content:"\201C";position:absolute;left:3%;top:-30px;font-family:Orbitron,Arial,sans-serif;font-size:15rem;line-height:1;color:#d4af3714;pointer-events:none}
+.rev{position:relative;padding-bottom:30px}
+.rev .sub{color:var(--mut);font-size:.88rem;margin:-6px 0 18px}
+.rv{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;-webkit-overflow-scrolling:touch}
+.rv .q{flex:0 0 min(86%,340px);scroll-snap-align:start;background:linear-gradient(160deg,#ffffff12,#ffffff05);border:1px solid #d4af3733;border-top:3px solid var(--gold);border-radius:14px;padding:18px;display:flex;flex-direction:column;box-shadow:0 10px 30px #0008;backdrop-filter:blur(2px)}
+.rv .q p{margin:0 0 12px;font-size:.92rem;color:#eceef2}
+.rv .q.s p{font-size:1.2rem;line-height:1.45;font-weight:600}
+.rv .q p.tr{color:var(--mut);font-size:.8rem;font-style:italic;font-weight:400}
+.rv .q .who{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:.78rem;color:var(--mut)}
+.rv .q .who b{color:var(--gold);font-weight:700;display:block;font-size:.92rem}
+.rv .q .thumb{display:inline-block;margin-right:5px}
+.rv .q:before{content:"\201C";font-family:Orbitron,Arial,sans-serif;font-size:2.6rem;line-height:.8;color:var(--gold);display:block;margin-bottom:6px}
+.revlink{margin:8px 0 0;font-size:.9rem}
 @media(min-width:900px){.rv{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible}.rv .q{flex:none}}
 footer img{height:72px;width:72px;border-radius:12px;display:block;margin:0 auto 8px}
 nav .links a{color:#fff;text-decoration:none;margin-left:16px;font-size:.85rem}
@@ -111,16 +116,19 @@ footer{border-top:1px solid var(--line);padding:24px 16px;text-align:center;colo
   <a class="btn" href="#stock">SEE THE STOCK</a>
 </div>
 
+<div class="revband">
 <section id="reviews" class="rev">
   <h2>WHAT PEOPLE SAY ABOUT IVA</h2>
+  <p class="sub">Real reviews from our Facebook page.</p>
   <div class="rv">
     <div class="q"><p>Exceptional service from IVA Marketing! &hellip; At WDT Vervoer, we have purchased approximately 90% of our plant and equipment through Luanne at IVA Marketing, and we couldn't be happier with the service we have received. &hellip; Luanne is undoubtedly number one in her field. Her professionalism, dedication, industry knowledge and commitment to customer satisfaction are truly outstanding. &hellip;</p><div class="who"><b>Wian Du Toit, WDT Vervoer</b>Recommends IVA on Facebook</div></div>
-    <div class="q"><p>i sold and bought from Luanne,very fast and reliable service &hellip; will always go the extra mile for her clients.</p><div class="who"><b>Andre Botes</b>Recommends IVA on Facebook</div></div>
-    <div class="q"><p>Very Good Fast and Honest Business. &hellip;</p><div class="who"><b>Johann Van Niekerk</b>Recommends IVA on Facebook</div></div>
-    <div class="q"><p>Sy is altyd vriendelik en help baie mooi. Goeie diens van Luanne af.</p><p class="tr">Translation: She is always friendly and helps very nicely. Good service from Luanne.</p><div class="who"><b>Marius Geldenhuys</b>Recommends IVA on Facebook</div></div>
+    <div class="q s"><p>i sold and bought from Luanne,very fast and reliable service &hellip; will always go the extra mile for her clients.</p><div class="who"><b>Andre Botes</b>Recommends IVA on Facebook</div></div>
+    <div class="q s"><p>Very Good Fast and Honest Business. &hellip;</p><div class="who"><b>Johann Van Niekerk</b>Recommends IVA on Facebook</div></div>
+    <div class="q s"><p>Sy is altyd vriendelik en help baie mooi. Goeie diens van Luanne af.</p><p class="tr">Translation: She is always friendly and helps very nicely. Good service from Luanne.</p><div class="who"><b>Marius Geldenhuys</b>Recommends IVA on Facebook</div></div>
   </div>
   <p class="revlink"><a href="https://www.facebook.com/share/19M8LuDCW7/" target="_blank" rel="noopener">Read the reviews on our Facebook page</a></p>
 </section>
+</div>
 
 <section id="stock">
   <h2>STOCK FOR SALE</h2>
