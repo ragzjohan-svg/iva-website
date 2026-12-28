@@ -226,6 +226,8 @@ var GALLERY = '';
 var COUNTER = '';
 // ----------------------------------------------
 var ITEMS = [], CUR = null;
+function grp(x){ return x.group || x.category || ''; }   // an older list without groups still works
+var GROUPS = ['Trucks', 'Trailers', 'Machinery', 'Other'];   // the category filter; Jarvis sets each item's group
 function wa(t){ return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t); }
 function img(id, w){ return 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(id) + '&sz=w' + w; }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
@@ -251,18 +253,20 @@ function load(){
   var s = document.createElement('script'); s.src = FEED + '&callback=' + cb; s.onerror = fail; document.head.appendChild(s);
 }
 function fill(){
-  [['fc','category'],['fp','province']].forEach(function(p){
+  [['fc','group'],['fp','province']].forEach(function(p){
     var sel = document.getElementById(p[0]), cur = sel.value, set = {};
-    ITEMS.forEach(function(x){ if (x[p[1]]) set[x[p[1]]] = 1; });
+    ITEMS.forEach(function(x){ var v = p[1] === 'group' ? grp(x) : x[p[1]]; if (v) set[v] = 1; });
     sel.length = 1;
-    Object.keys(set).sort().forEach(function(v){ var o = document.createElement('option'); o.value = v; o.textContent = v; sel.appendChild(o); });
+    var names = Object.keys(set).sort();
+    if (p[1] === 'group') names = GROUPS.filter(function(n){ return set[n]; }).concat(names.filter(function(n){ return GROUPS.indexOf(n) < 0; }));   // Trucks, Trailers, Machinery, Other, in that order
+    names.forEach(function(v){ var o = document.createElement('option'); o.value = v; o.textContent = v; sel.appendChild(o); });
     sel.value = cur;
   });
 }
 function render(){
   var q = document.getElementById('q').value.toLowerCase().trim(), c = document.getElementById('fc').value, p = document.getElementById('fp').value, so = document.getElementById('fs').value;
   var list = ITEMS.filter(function(x){
-    return (!c || x.category === c) && (!p || x.province === p) && (!q || (x.title + ' ' + x.year + ' ' + x.category).toLowerCase().indexOf(q) > -1);
+    return (!c || grp(x) === c) && (!p || x.province === p) && (!q || (x.title + ' ' + x.year + ' ' + x.category).toLowerCase().indexOf(q) > -1);
   });
   if (so === 'lo') list.sort(function(a,b){ return (a.status === 'sold') - (b.status === 'sold') || (a.price||0) - (b.price||0); });
   if (so === 'hi') list.sort(function(a,b){ return (a.status === 'sold') - (b.status === 'sold') || (b.price||0) - (a.price||0); });
