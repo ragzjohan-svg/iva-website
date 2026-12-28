@@ -82,6 +82,9 @@ section h2{font-size:1.2rem;color:var(--gold);margin:0 0 14px}
 .card .m{color:var(--mut);font-size:.78rem}
 .card .p{margin-top:8px;font-weight:700;color:var(--gold);font-size:1.05rem}
 .card .p small{color:var(--mut);font-weight:400;font-size:.72rem}
+.card h3 a.cl{color:inherit;text-decoration:none}
+.cats{color:var(--mut);font-size:.85rem;margin:-4px 0 14px}
+.cats a{margin-right:4px}
 .tag{position:absolute;top:10px;left:10px;background:var(--gold);color:#1a1400;font-weight:800;font-size:.7rem;padding:3px 9px;border-radius:6px;letter-spacing:1px}
 .tag.sold{background:#c0392b;color:#fff}
 .card.sold .ph img{filter:grayscale(.8) brightness(.6)}
@@ -146,6 +149,7 @@ footer{border-top:1px solid var(--line);padding:24px 16px;text-align:center;colo
     <select id="fp" onchange="render()"><option value="">All provinces</option></select>
     <select id="fs" onchange="render()"><option value="new">Newest first</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select>
   </div>
+  <p class="cats">Browse by type: <a href="trucks/">Used trucks</a> &middot; <a href="trailers/">Used trailers</a> &middot; <a href="machinery/">Used machinery</a></p>
   <div id="grid" class="grid"></div>
   <div id="msg" class="note">Loading the stock…</div>
   <noscript><p class="note">This list needs JavaScript. <a href="stock/">Browse all stock as a simple list</a> or WhatsApp IVA on 074 047 8134 to ask about used trucks, trailers and machinery for sale in South Africa.</p></noscript>
@@ -197,7 +201,7 @@ footer{border-top:1px solid var(--line);padding:24px 16px;text-align:center;colo
   </div>
   <div style="margin:8px 0">IVA powered by Brisksure (Pty) Ltd &middot; Reg. no. K2022463122</div>
   Prices are in rand. Photos are of the actual unit. Details are supplied by the seller; inspect before you buy.
-  <div style="margin-top:10px"><a href="stock/" style="color:var(--mut)">Browse all stock as a simple list</a> &middot; <a id="conLink" href="#" target="_blank" rel="noopener" style="color:var(--mut)">Work with IVA</a> &middot; <a href="privacy.html" style="color:var(--mut)">Privacy notice</a></div>
+  <div style="margin-top:10px"><a href="stock/" style="color:var(--mut)">Browse all stock as a simple list</a> &middot; <a href="trucks/" style="color:var(--mut)">Used trucks</a> &middot; <a href="trailers/" style="color:var(--mut)">Used trailers</a> &middot; <a href="machinery/" style="color:var(--mut)">Used machinery</a> &middot; <a id="conLink" href="#" target="_blank" rel="noopener" style="color:var(--mut)">Work with IVA</a> &middot; <a href="privacy.html" style="color:var(--mut)">Privacy notice</a></div>
 </footer>
 
 <div id="toast"></div>
@@ -277,9 +281,10 @@ function render(){
 }
 function cardHtml(x){
     var i = ITEMS.indexOf(x), sold = x.status === 'sold';
-    return '<div class="card' + (sold ? ' sold' : '') + '" onclick="openM(' + i + ')"><span class="tag' + (sold ? ' sold' : '') + '">' + (sold ? 'SOLD' : 'FOR SALE') + '</span>' +
+    var href = x.page ? SITE + x.page : '';   // the unit's own page: a real link, so Google and a new tab can follow it
+    return '<div class="card' + (sold ? ' sold' : '') + '" onclick="cardClick(event,' + i + ')"><span class="tag' + (sold ? ' sold' : '') + '">' + (sold ? 'SOLD' : 'FOR SALE') + '</span>' +
       '<div class="ph">' + (x.photos[0] ? '<img loading="lazy" alt="' + esc(x.title) + '" src="' + img(x.photos[0], 600) + '">' : '') + '</div>' +
-      '<div class="b"><h3>' + esc(x.title) + '</h3><div class="m">' + [esc(x.category), esc(x.province), usage(x)].filter(String).join(' \u00b7 ') + '</div>' +
+      '<div class="b"><h3>' + (href ? '<a class="cl" href="' + esc(href) + '">' + esc(x.title) + '</a>' : esc(x.title)) + '</h3><div class="m">' + [esc(x.category), esc(x.province), usage(x)].filter(String).join(' \u00b7 ') + '</div>' +
       (sold ? '' : '<div class="p">' + money(x) + '</div>') + '</div></div>';
 }
 // "Recently sold": up to 6 sold units, newest first. Hidden until something is sold. No price, no contact on the strip.
@@ -289,6 +294,12 @@ function renderSold(){
   s = s.slice(0, 6);
   document.getElementById('soldgrid').innerHTML = s.map(cardHtml).join('');
   document.getElementById('recent').style.display = s.length ? 'block' : 'none';
+}
+// A normal click opens the pop-up; a click with Ctrl, Cmd or Shift (and a middle click) follows the real link instead
+function cardClick(e, i){
+  if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return;
+  if (e.target && e.target.closest && e.target.closest('a')) e.preventDefault();
+  openM(i);
 }
 function idxOf(id){ for (var k = 0; k < ITEMS.length; k++) if (ITEMS[k].id === id) return k; return -1; }
 function openM(i){
